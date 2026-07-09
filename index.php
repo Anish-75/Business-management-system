@@ -13,10 +13,47 @@ if (isset($_SESSION['user_id'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Business Management — Home</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-        * { font-family: 'Poppins', sans-serif; }
+
+        @media (max-width: 767px) {
+            #menu {
+                transform: translateX(-100%);
+            }
+        }
+
+        @media (min-width: 768px) {
+            #menu {
+                position: static !important;
+                inset: auto !important;
+                transform: none !important;
+                width: auto !important;
+                max-width: 100% !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                background: transparent !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                overflow: visible !important;
+            }
+
+            #menu > div {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: center !important;
+                width: 100% !important;
+                gap: 0.5rem !important;
+            }
+
+            #menu > a.hidden.md\:inline-flex {
+                display: inline-flex !important;
+            }
+        }
     </style>
 </head>
 <body class="antialiased text-gray-800 bg-emerald-50">
@@ -36,7 +73,7 @@ if (isset($_SESSION['user_id'])) {
 
                 <div id="mobileMenuOverlay" class="hidden fixed inset-0 bg-black/20 z-30 md:hidden" onclick="closeNavbar()"></div>
 
-                <div id="menu" class="fixed inset-y-0 left-0 z-40 w-64 max-w-xs transform -translate-x-full overflow-y-auto bg-white p-6 shadow-2xl transition-transform duration-300 md:static md:inset-auto md:transform-none md:w-auto md:max-w-full md:bg-transparent md:p-0 md:shadow-none md:flex md:flex-1 md:items-center md:justify-between">
+                <div id="menu" class="fixed inset-y-0 left-0 z-40 w-64 max-w-xs overflow-y-auto bg-white p-6 shadow-2xl transition-transform duration-300 md:static md:inset-auto md:transform-none md:w-auto md:max-w-full md:bg-transparent md:p-0 md:shadow-none md:flex md:flex-1 md:items-center md:justify-between">
                     <button onclick="closeNavbar()" class="md:hidden absolute top-4 right-4 text-gray-700">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M18 6 6 18" />
@@ -243,14 +280,36 @@ if (isset($_SESSION['user_id'])) {
         const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
 
         function closeNavbar() {
+            if (window.innerWidth >= 768) {
+                menu.classList.remove('-translate-x-full');
+                mobileMenuOverlay.classList.add('hidden');
+                return;
+            }
             menu.classList.add('-translate-x-full');
             mobileMenuOverlay.classList.add('hidden');
         }
 
         function openNavbar() {
+            if (window.innerWidth >= 768) {
+                menu.classList.remove('-translate-x-full');
+                mobileMenuOverlay.classList.add('hidden');
+                return;
+            }
             menu.classList.remove('-translate-x-full');
             mobileMenuOverlay.classList.remove('hidden');
         }
+
+        function syncNavbar() {
+            if (window.innerWidth >= 768) {
+                menu.classList.remove('-translate-x-full');
+                mobileMenuOverlay.classList.add('hidden');
+            } else {
+                closeNavbar();
+            }
+        }
+
+        window.addEventListener('load', syncNavbar);
+        window.addEventListener('resize', syncNavbar);
     </script>
 </body>
 </html>

@@ -1,10 +1,10 @@
 <?php
 // Database configuration
-define('DB_HOST', 'sql305.infinityfree.com');
+define('DB_HOST', '127.0.0.1');
 define('DB_PORT', 3306);
-define('DB_USER', 'if0_42373134');
-define('DB_PASS', 'Ixr0YtEZy31XSe');
-define('DB_NAME', 'if0_42373134_businessmanagement');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+define('DB_NAME', 'businessmanagement');
 
 // Create connection
 function getDBConnection() {

@@ -1,6 +1,4 @@
--- Create database
-CREATE DATABASE businessmanagement;
-USE businessmanagement;
+
 
 -- Users table
 CREATE TABLE users (

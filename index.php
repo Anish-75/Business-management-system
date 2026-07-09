@@ -21,90 +21,187 @@ if (isset($_SESSION['user_id'])) {
 </head>
 <body class="antialiased text-gray-800 bg-emerald-50">
     <!-- Hero Section -->
-    <section class="relative flex flex-col items-center max-md:px-2 text-gray-800 text-sm pb-28 pt-8 bg-white overflow-hidden">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.05)_0%,transparent_50%)]"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-emerald-50/30 to-transparent"></div>
-        
-        <!-- Navigation -->
-        <nav class="relative flex items-center border mx-4 w-full max-w-4xl border-emerald-100 px-4 py-2.5 rounded-full text-gray-700 bg-white shadow-sm">
-            <button onclick="openNavbar()" class="md:hidden absolute left-4">
-                <svg class="size-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-            </button>
-            
-            <div id="menu" class="flex-1 max-md:absolute max-md:bg-white max-md:backdrop-blur max-md:top-0 transition-all duration-300 max-md:h-full max-md:w-full max-md:z-10 max-md:-left-full max-md:justify-center flex-col md:flex-row flex items-center justify-center gap-2">
-                <a onclick="closeNavbar()" class="px-4 py-2 hover:bg-emerald-50 font-medium rounded-full transition-colors" href="#home">Home</a>
-                <a onclick="closeNavbar()" class="px-4 py-2 hover:bg-emerald-50 rounded-full transition-colors" href="#features">Features</a>
-                <a onclick="closeNavbar()" class="px-4 py-2 hover:bg-emerald-50 rounded-full transition-colors" href="#contact">Contact Us</a>
-                
-                <button onclick="closeNavbar()" class="md:hidden absolute top-4 right-4 bg-gray-800 hover:bg-black text-white p-2 rounded-md">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M18 6 6 18" />
-                        <path d="m6 6 12 12" />
+    <section id="home" class="relative overflow-hidden bg-slate-50 text-gray-900 pb-28 pt-8">
+        <div class="absolute -top-20 -left-20 h-72 w-72 rounded-full bg-emerald-400/30 blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-cyan-400/20 blur-3xl"></div>
+
+        <div class="relative z-10 mx-auto w-full max-w-7xl px-4">
+            <!-- Navigation -->
+            <nav class="relative flex items-center border border-emerald-200 bg-white/95 px-4 py-3 rounded-full shadow-lg backdrop-blur-sm md:px-6">
+                <button onclick="openNavbar()" class="md:hidden text-emerald-700 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
                 </button>
+
+                <div id="mobileMenuOverlay" class="hidden fixed inset-0 bg-black/20 z-30 md:hidden" onclick="closeNavbar()"></div>
+
+                <div id="menu" class="fixed inset-y-0 left-0 z-40 w-64 max-w-xs transform -translate-x-full overflow-y-auto bg-white p-6 shadow-2xl transition-transform duration-300 md:static md:inset-auto md:transform-none md:w-auto md:max-w-full md:bg-transparent md:p-0 md:shadow-none md:flex md:flex-1 md:items-center md:justify-between">
+                    <button onclick="closeNavbar()" class="md:hidden absolute top-4 right-4 text-gray-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 6 6 18" />
+                            <path d="m6 6 12 12" />
+                        </svg>
+                    </button>
+
+                    <div class="flex flex-col gap-2 md:flex-row md:items-center md:justify-center w-full">
+                        <a onclick="closeNavbar()" class="px-4 py-2 rounded-full text-center transition-colors hover:bg-emerald-50 md:text-left" href="#home">Home</a>
+                        <a onclick="closeNavbar()" class="px-4 py-2 rounded-full text-center transition-colors hover:bg-emerald-50 md:text-left" href="#features">Features</a>
+                        <a onclick="closeNavbar()" class="px-4 py-2 rounded-full text-center transition-colors hover:bg-emerald-50 md:text-left" href="#contact">Contact Us</a>
+                        <a href="pages/login.php" class="md:hidden px-4 py-2 rounded-full bg-emerald-600 text-white hover:bg-emerald-700 transition">Login</a>
+                    </div>
+
+                    <a href="pages/login.php" class="hidden md:inline-flex items-center justify-center rounded-full bg-gradient-to-r from-emerald-600 to-cyan-600 px-5 py-2 text-white shadow-lg transition hover:from-emerald-700 hover:to-cyan-700">Login</a>
+                </div>
+            </nav>
+
+            <div class="relative mt-12 overflow-hidden rounded-[2rem] border border-emerald-200 bg-gradient-to-br from-white via-emerald-100 to-cyan-100 p-8 shadow-[0_40px_120px_rgba(16,185,129,0.12)] sm:p-12">
+                <div class="absolute -right-16 top-0 h-40 w-40 rounded-full bg-emerald-300/40 blur-3xl"></div>
+                <div class="relative grid gap-10 lg:grid-cols-[1.2fr_0.8fr] items-center">
+                    <div class="max-w-3xl">
+                        <h1 class="relative text-4xl md:text-6xl text-center font-semibold max-w-4xl mx-auto text-slate-900">
+                            Unlock growth with proven business solutions.
+                        </h1>
+                        <p class="relative text-gray-700 md:text-lg max-md:px-2 text-center max-w-2xl mx-auto mt-5 leading-8">
+                            Unlock potential with tailored strategies designed for success. Simplify challenges, maximize results, and stay ahead in the competitive market.
+                        </p>
+
+                        <div class="relative flex flex-col sm:flex-row items-center justify-center gap-4 mt-8 text-sm">
+                            <a href="pages/register.php" class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-emerald-600 to-cyan-600 px-7 py-3 text-white shadow-xl hover:from-emerald-700 hover:to-cyan-700 transition">
+                                Get Started
+                            </a>
+                            <a href="#features" class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-7 py-3 text-slate-900 hover:border-emerald-300 hover:text-emerald-700 transition">
+                                Explore Features
+                            </a>
+                        </div>
+
+                        <div class="mt-10 grid gap-4 sm:grid-cols-3">
+                            <div class="rounded-3xl bg-white/90 p-5 shadow-lg ring-1 ring-emerald-100">
+                                <p class="text-xs font-semibold uppercase tracking-[0.35em] text-emerald-600">Trusted by</p>
+                                <p class="mt-4 text-3xl font-bold text-slate-900">150+</p>
+                                <p class="mt-2 text-sm text-slate-600">businesses already managing their growth in one place.</p>
+                            </div>
+                            <div class="rounded-3xl bg-white/90 p-5 shadow-lg ring-1 ring-cyan-100">
+                                <p class="text-xs font-semibold uppercase tracking-[0.35em] text-cyan-600">Satisfaction</p>
+                                <p class="mt-4 text-3xl font-bold text-slate-900">4.9/5</p>
+                                <p class="mt-2 text-sm text-slate-600">users rate the platform highly for ease and reliability.</p>
+                            </div>
+                            <div class="rounded-3xl bg-white/90 p-5 shadow-lg ring-1 ring-amber-100">
+                                <p class="text-xs font-semibold uppercase tracking-[0.35em] text-amber-600">Insights</p>
+                                <p class="mt-4 text-3xl font-bold text-slate-900">30%</p>
+                                <p class="mt-2 text-sm text-slate-600">faster decisions with smarter dashboards and reports.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative rounded-[2rem] bg-slate-950/95 p-8 shadow-2xl text-white ring-1 ring-white/20">
+                        <div class="mb-6 inline-flex rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-100 ring-1 ring-white/10">
+                            Fast, modern, secure
+                        </div>
+                        <div class="grid gap-4">
+                            <div class="rounded-3xl bg-slate-900/90 p-5 ring-1 ring-white/10">
+                                <p class="text-sm uppercase tracking-[0.3em] text-cyan-300">Inventory</p>
+                                <p class="mt-3 text-lg font-semibold">Auto-stock updates</p>
+                                <p class="mt-2 text-sm text-slate-300">Track stock levels, reorder alerts, and supplier details instantly.</p>
+                            </div>
+                            <div class="rounded-3xl bg-slate-900/90 p-5 ring-1 ring-white/10">
+                                <p class="text-sm uppercase tracking-[0.3em] text-emerald-300">Sales</p>
+                                <p class="mt-3 text-lg font-semibold">Smooth checkout flow</p>
+                                <p class="mt-2 text-sm text-slate-300">Manage invoices, payments, and receipts from one fast interface.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            
-            <a href="pages/login.php" class="hidden md:block absolute right-4 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-full transition-all hover:-translate-y-0.5">
-                Login
-            </a>
-        </nav>
-
-        <h1 class="relative text-4xl md:text-6xl text-center font-semibold max-w-4xl mt-24 bg-gradient-to-r from-emerald-950 via-emerald-700 to-emerald-500 text-transparent bg-clip-text">
-            Unlock Growth with Proven Business Solutions
-        </h1>
-        <p class="relative text-gray-600 md:text-base max-md:px-2 text-center max-w-2xl mt-3">
-            Unlock potential with tailored strategies designed for success. Simplify challenges, maximize results, and stay ahead in the competitive market.
-        </p>
-
-        <div class="relative flex items-center gap-2 mt-8 text-sm">
-            <a href="pages/register.php" class="px-6 py-2.5 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 transition rounded-full shadow-lg text-white">
-                Get Started
-            </a>
         </div>
     </section>
 
     <!-- Features Section -->
-    <section id="features" class="bg-emerald-50 py-16">
-        <div class="max-w-6xl mx-auto px-4">
-            <h2 class="text-3xl font-semibold text-center mx-auto">Powerful Features</h2>
-            <p class="text-sm text-slate-500 text-center mt-2 max-w-md mx-auto">Everything you need to manage, track, and grow your finances, securely and efficiently.</p>
+    <section id="features" class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center">
+                <p class="text-sm font-semibold uppercase tracking-[0.35em] text-emerald-600">Built for growing teams</p>
+                <h2 class="mt-4 text-3xl sm:text-4xl font-semibold text-slate-900">Powerful Features</h2>
+                <p class="mx-auto mt-4 max-w-2xl text-sm text-slate-600">Everything you need to manage, track, and grow your finances, securely and efficiently.</p>
+            </div>
 
-            <div class="flex items-center justify-center flex-wrap gap-6 mt-12 px-4 md:px-0">
-                <div class="flex flex-col text-center items-center justify-center rounded-xl p-6 border border-violet-200 gap-6 max-w-sm bg-white">
-                    <div class="p-6 aspect-square bg-violet-100 rounded-full">
-                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M14 18.667V24.5m4.668-8.167V24.5m4.664-12.833V24.5m2.333-21L15.578 13.587a.584.584 0 0 1-.826 0l-3.84-3.84a.583.583 0 0 0-.825 0L2.332 17.5M4.668 21v3.5m4.664-8.167V24.5" stroke="#7F22FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <div class="mt-12 grid gap-6 lg:grid-cols-3">
+                <article class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-[0_30px_90px_rgba(15,23,42,0.08)] transition hover:-translate-y-1">
+                    <div class="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-3xl bg-gradient-to-br from-emerald-500 to-cyan-500 text-white shadow-lg">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M12 4v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                         </svg>
                     </div>
-                    <div class="space-y-2">
-                        <h3 class="text-base font-semibold text-slate-700">Real-Time Analytics</h3>
-                        <p class="text-sm text-slate-600">Get instant insights into your finances with live dashboards.</p>
+                    <h3 class="text-xl font-semibold text-slate-900">Real-Time Analytics</h3>
+                    <p class="mt-3 text-sm text-slate-600">Get instant insights into your finances with live dashboards and trend cards.</p>
+                </article>
+                <article class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-[0_30px_90px_rgba(15,23,42,0.08)] transition hover:-translate-y-1">
+                    <div class="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-3xl bg-gradient-to-br from-cyan-500 to-emerald-500 text-white shadow-lg">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2Z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M7 15l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
                     </div>
+                    <h3 class="text-xl font-semibold text-slate-900">Bank-Grade Security</h3>
+                    <p class="mt-3 text-sm text-slate-600">End-to-end encryption, two-factor authentication, and secure access controls.</p>
+                </article>
+                <article class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-[0_30px_90px_rgba(15,23,42,0.08)] transition hover:-translate-y-1">
+                    <div class="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-lg">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M7 15l5-5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900">Customizable Reports</h3>
+                    <p class="mt-3 text-sm text-slate-600">Export professional, audit-ready financial reports for tax or internal review.</p>
+                </article>
+            </div>
+
+            <div class="mt-12 grid gap-5 sm:grid-cols-3">
+                <div class="rounded-[1.75rem] bg-white p-6 shadow-sm ring-1 ring-emerald-100">
+                    <p class="text-xs uppercase tracking-[0.3em] text-emerald-600">Fast onboarding</p>
+                    <p class="mt-4 text-2xl font-bold text-slate-900">24h</p>
+                    <p class="mt-2 text-sm text-slate-600">Set up and start managing your business in under a day.</p>
                 </div>
-                <div class="flex flex-col text-center items-center justify-center rounded-xl p-6 border border-green-200 gap-6 max-w-sm bg-white">
-                    <div class="p-6 aspect-square bg-green-100 rounded-full">
-                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M14 11.667A2.333 2.333 0 0 0 11.667 14c0 1.19-.117 2.929-.304 4.667m4.972-3.36c0 2.776 0 7.443-1.167 10.36m5.004-1.144c.14-.7.502-2.683.583-3.523M2.332 14a11.667 11.667 0 0 1 21-7m-21 11.667h.01m23.092 0c.233-2.333.152-6.246 0-7" stroke="#00A63E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M5.832 22.75C6.415 21 6.999 17.5 6.999 14a7 7 0 0 1 .396-2.333m2.695 13.999c.245-.77.525-1.54.665-2.333m-.255-15.4A7 7 0 0 1 21 14v2.333" stroke="#00A63E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <div class="space-y-2">
-                        <h3 class="text-base font-semibold text-slate-700">Bank-Grade Security</h3>
-                        <p class="text-sm text-slate-600">End-to-end encryption, 2FA, compliance with GDPR standards.</p>
-                    </div>
+                <div class="rounded-[1.75rem] bg-white p-6 shadow-sm ring-1 ring-cyan-100">
+                    <p class="text-xs uppercase tracking-[0.3em] text-cyan-600">Automation</p>
+                    <p class="mt-4 text-2xl font-bold text-slate-900">70%</p>
+                    <p class="mt-2 text-sm text-slate-600">More time saved with smarter alerts, workflows, and insights.</p>
                 </div>
-                <div class="flex flex-col text-center items-center justify-center rounded-xl p-6 border border-orange-200 gap-6 max-w-sm bg-white">
-                    <div class="p-6 aspect-square bg-orange-100 rounded-full">
-                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M4.668 25.666h16.333a2.333 2.333 0 0 0 2.334-2.333V8.166L17.5 2.333H7a2.333 2.333 0 0 0-2.333 2.333v4.667" stroke="#F54900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M16.332 2.333V7a2.334 2.334 0 0 0 2.333 2.333h4.667m-21 8.167h11.667M10.5 21l3.5-3.5-3.5-3.5" stroke="#F54900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
+                <div class="rounded-[1.75rem] bg-white p-6 shadow-sm ring-1 ring-amber-100">
+                    <p class="text-xs uppercase tracking-[0.3em] text-amber-600">Value</p>
+                    <p class="mt-4 text-2xl font-bold text-slate-900">One plan</p>
+                    <p class="mt-2 text-sm text-slate-600">All core business tools included in a clean, centralized app.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white py-16">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="rounded-[2rem] border border-emerald-100 bg-gradient-to-r from-emerald-50 via-white to-emerald-100 p-8 shadow-xl">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <p class="text-sm text-emerald-600 uppercase tracking-[0.3em]">Modern workflow</p>
+                        <h2 class="mt-4 text-4xl font-bold text-slate-900">Manage every part of your business from one beautiful dashboard.</h2>
+                        <p class="mt-4 text-gray-600 max-w-xl">Use the latest tools for inventory, sales, employees and payments with a unified system designed for growing teams.</p>
+                        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                            <a href="pages/register.php" class="inline-flex items-center justify-center rounded-full bg-emerald-600 px-6 py-3 text-white shadow-lg hover:bg-emerald-700 transition">Start Free</a>
+                            <a href="pages/login.php" class="inline-flex items-center justify-center rounded-full border border-emerald-300 px-6 py-3 text-emerald-700 hover:bg-emerald-50 transition">Login</a>
+                        </div>
                     </div>
-                    <div class="space-y-2">
-                        <h3 class="text-base font-semibold text-slate-700">Customizable Reports</h3>
-                        <p class="text-sm text-slate-600">Export professional, audit-ready financial reports for tax or internal review.</p>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <div class="rounded-3xl border border-emerald-100 bg-white p-5 shadow-sm">
+                            <p class="text-sm text-slate-500">Automate tasks</p>
+                            <h3 class="mt-3 text-xl font-semibold text-slate-900">Smart automations</h3>
+                            <p class="mt-2 text-sm text-slate-600">Save time with auto-reminders, quick reports and action-ready alerts.</p>
+                        </div>
+                        <div class="rounded-3xl border border-emerald-100 bg-white p-5 shadow-sm">
+                            <p class="text-sm text-slate-500">Insightful data</p>
+                            <h3 class="mt-3 text-xl font-semibold text-slate-900">Live analytics</h3>
+                            <p class="mt-2 text-sm text-slate-600">Make faster decisions with charts, trends, and summary cards that are easy to scan.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -112,24 +209,24 @@ if (isset($_SESSION['user_id'])) {
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-16">
+    <section id="contact" class="py-16 bg-emerald-50">
         <div class="max-w-4xl mx-auto px-4">
-            <h2 class="text-2xl font-semibold text-center">Contact Us</h2>
+            <h2 class="text-2xl font-semibold text-center text-slate-900">Contact Us</h2>
             <p class="text-sm text-gray-600 text-center mt-2 max-w-lg mx-auto">Have questions or need help? Send us a message and our team will respond as soon as possible.</p>
 
-            <div class="mt-8 bg-white rounded-xl shadow-sm border border-emerald-50 p-6">
+            <div class="mt-8 bg-white rounded-3xl shadow-lg border border-emerald-100 p-6">
                 <form action="pages/contact.php" method="post" class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label for="name" class="block text-sm text-gray-700">Name</label>
-                        <input id="name" name="name" type="text" required class="mt-1 w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-emerald-200">
+                        <input id="name" name="name" type="text" required class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-emerald-200 focus:border-transparent">
                     </div>
                     <div>
                         <label for="email" class="block text-sm text-gray-700">Email</label>
-                        <input id="email" name="email" type="email" required class="mt-1 w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-emerald-200">
+                        <input id="email" name="email" type="email" required class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-emerald-200 focus:border-transparent">
                     </div>
                     <div class="md:col-span-2">
                         <label for="message" class="block text-sm text-gray-700">Message</label>
-                        <textarea id="message" name="message" rows="5" required class="mt-1 w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-emerald-200"></textarea>
+                        <textarea id="message" name="message" rows="5" required class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-emerald-200 focus:border-transparent"></textarea>
                     </div>
                     <div class="md:col-span-2 text-right">
                         <button type="submit" class="px-6 py-2 bg-emerald-600 text-white rounded-full hover:bg-emerald-700">Send Message</button>
@@ -143,13 +240,16 @@ if (isset($_SESSION['user_id'])) {
 
     <script>
         const menu = document.getElementById('menu');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+
         function closeNavbar() {
-            menu.classList.remove('max-md:left-0');
-            menu.classList.add('max-md:-left-full');
+            menu.classList.add('-translate-x-full');
+            mobileMenuOverlay.classList.add('hidden');
         }
+
         function openNavbar() {
-            menu.classList.remove('max-md:-left-full');
-            menu.classList.add('max-md:left-0');
+            menu.classList.remove('-translate-x-full');
+            mobileMenuOverlay.classList.remove('hidden');
         }
     </script>
 </body>

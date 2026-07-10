@@ -10,8 +10,6 @@ if (!isset($_SESSION['user_id'])) {
 $user_id = $_SESSION['user_id'];
 $conn = getDBConnection();
 
-$conversion_rate = 82.5; // USD to INR
-
 // Handle Add Employee
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action'])) {
     if ($_POST['action'] == 'add') {
@@ -20,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action'])) {
         $phone = $_POST['phone'];
         $designation = $_POST['designation'];
         $department = $_POST['department_new'] ?: $_POST['department']; // allow new or existing
-        $salary = floatval($_POST['salary']) / $conversion_rate; // store in dollars
+        $salary = floatval($_POST['salary']) ;
         
         $stmt = $conn->prepare("INSERT INTO employees (name, email, phone, designation, department, salary, user_id) VALUES (?, ?, ?, ?, ?, ?, ?)");
         $stmt->bind_param("sssssdi", $name, $email, $phone, $designation, $department, $salary, $user_id);
@@ -35,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action'])) {
         $phone = $_POST['phone'];
         $designation = $_POST['designation'];
         $department = $_POST['department_new'] ?: $_POST['department'];
-        $salary = floatval($_POST['salary']) / $conversion_rate;
+        $salary = floatval($_POST['salary']) ;
         
         $stmt = $conn->prepare("UPDATE employees SET name = ?, email = ?, phone = ?, designation = ?, department = ?, salary = ? WHERE id = ? AND user_id = ?");
         $stmt->bind_param("sssssdii", $name, $email, $phone, $designation, $department, $salary, $id, $user_id);
@@ -84,10 +82,10 @@ while ($row = $result->fetch_assoc()) {
     $employees[] = $row;
 }
 
-// Calculate total salary in rupees
+// Calculate total salary
 $total_salary = 0;
 foreach ($employees as $emp) {
-    $total_salary += $emp['salary'] * $conversion_rate;
+    $total_salary += $emp['salary'];
 }
 
 $conn->close();
@@ -162,7 +160,7 @@ $conn->close();
                         </div>
                         <div class="pt-3 border-t border-gray-200 flex items-center justify-between">
                             <span class="text-gray-600 text-sm">Salary:</span>
-                            <span class="text-lg font-bold text-emerald-600">₹<?php echo number_format($employee['salary'] * $conversion_rate, 2); ?></span>
+                            <span class="text-lg font-bold text-emerald-600">₹<?php echo number_format($employee['salary'], 2); ?></span>
                         </div>
                         <div class="flex justify-between mt-4">
                             <button class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg" onclick="openEditModal(<?php echo $employee['id']; ?>)">Edit</button>
@@ -230,8 +228,6 @@ $conn->close();
     </div>
 
     <script>
-        const conversionRate = <?php echo $conversion_rate; ?>;
-
         function openAddModal() {
             document.getElementById('modalTitle').innerText = 'Add New Employee';
             document.getElementById('formAction').value = 'add';
@@ -244,8 +240,9 @@ $conn->close();
             const name = employeeCard.querySelector('h3').innerText.trim();
             const designation = employeeCard.querySelector('p.text-emerald-100').innerText.trim();
             const dept = employeeCard.querySelectorAll('p.text-emerald-100')[1].innerText.trim();
-            const email = employeeCard.querySelector('div.flex:nth-child(2)').innerText.trim();
-            const phone = employeeCard.querySelector('div.flex:nth-child(3)').innerText.trim();
+            const infoRows = employeeCard.querySelectorAll('.p-6 > div.flex.items-center.text-gray-600.text-sm');
+            const email = infoRows[0]?.textContent.trim() || '';
+            const phone = infoRows[1]?.textContent.trim() || '';
             const salaryText = employeeCard.querySelector('div.pt-3 span.text-emerald-600').innerText.trim();
             const salary = parseFloat(salaryText.replace(/[^0-9.-]+/g,""));
 
